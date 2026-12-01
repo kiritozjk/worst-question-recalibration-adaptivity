@@ -12,3 +12,11 @@ Problem source: X. Li and C. Yang, *Recalibrating Many Questions with Few Labels
 - SHA256SUMS: payload hashes, excluding itself and the ZIP.
 
 The theorem is about max of expected excess Brier risks; it does not assert a simultaneous or calibration-error-only guarantee. The finite checks are not the universal proof. No external peer review. ChatGPT assisted with the proof, checks and manuscript; AI systems are not scholarly authors. Original scholarly text CC BY 4.0, original code MIT, to the extent of rights held.
+
+## Published archive (2026-12-01)
+
+- Version DOI: [10.5281/zenodo.24723774](https://doi.org/10.5281/zenodo.24723774)
+- Concept DOI: 10.5281/zenodo.24723773
+- [GitHub v0.1](https://github.com/kiritozjk/worst-question-recalibration-adaptivity/releases/tag/v0.1), immutable commit `4eff8f275258df5855a980b8a7416341b9ec6939`.
+- Actual Zenodo ZIP: 162787 bytes; MD5 `a3ca7ec0b45e52415713ac62e31219e1`; SHA256 `4716ca445a8ef53515371223d76ffab906e57bacb48f1bf11f204ad245db467b`; 12/12 exact tagged blob matches. No missing, extra or changed files.
+- Post-release DOI entry only; tagged README and SHA256SUMS unchanged.
