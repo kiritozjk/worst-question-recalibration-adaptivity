@@ -1,0 +1,7 @@
+R15 v0.1, 2026-12-01
+Container Python standard-library execution, deterministic seed 20261201:
+Exact likelihood-ratio enumerations: 40
+Aggregation paths: 1838 ; fully summed batch-risk cases: 60
+Rate, grid, prior-weight and lower-bound algebra cases: 10000
+All checks passed.
+The first checks are exact rational arithmetic, the others use floating point with explicit tolerances; the proof is analytic and does not rely on them. No climate data validation or peer review.

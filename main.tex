@@ -1,0 +1,155 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title{The sharp price of worst-question adaptivity\\in monotone probability recalibration}
+\author{Jingkun Zhang\\\small Independent Researcher\\\small ORCID: 0009-0002-5055-2527}
+\date{December 1, 2026 \quad Research note v0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+Li and Yang's recent compound recalibration model admits an adaptive average-risk bound, but their open problem 8 asks whether the same rate holds for the worst question. We show that, for independent observations with a shared non-atomic design law, the optimal worst-question competitive ratio is of order \(1+\min\{n,\log_+(m^2/n)\}\), where \(m\) is the number of questions and \(n\) the labels per question. A single exceptional question makes the lower bound valid even for estimators using all questions' data. A progressively averaged exponential-weight mixture of a pooled pilot and oracle-tuned correction candidates, with a sample-size-dependent prior, attains the matching order. The procedure needs neither the heterogeneity parameters nor the design distribution. This concerns the maximum of expected excess Brier risks, not a simultaneous high-probability bound.
+\end{abstract}
+
+\section{Model and result}
+We use the fixed-effects model of Li and Yang \cite{ly}. There are \(m,n\geq1\) and fixed nondecreasing functions \(g_j:[0,1]\to[0,1]\). All \(mn\) observed pairs are independent, with \(P_{ji}\sim\mu\) for a common non-atomic Borel probability law \(\mu\) and \(Y_{ji}\mid P_{ji}\sim\operatorname{Bern}(g_j(P_{ji}))\). Write \(\norm{f}^2=\int f^2\,d\mu\). In the heterogeneity class \(\Theta(\tau,V)\), there is a nondecreasing real-valued function \(g_0\) such that each \(g_j-g_0\) has supremum norm at most \(\tau\) and total variation at most \(V\), where \(0\leq\tau\leq1\) and \(0\leq V\leq2\).
+
+Define the benchmark of \cite[Eq.\ (2.3)]{ly} by
+\[
+ a=(mn)^{-2/3},\quad q(V)=\min\{V^2,(V/n)^{2/3}\},
+ \quad
+ \Phi=a+\min\{\tau^2,1/n\}+\min\{\tau^2,q(V)\}.
+\]
+The cited paper establishes the minimax \emph{average} excess Brier risk of order \(\Phi\), with a procedure adaptive to \(\tau,V\). Section 6.2, problem 8 asks for a comparable guarantee for the worst question. To state its price precisely, let
+\[
+ \mathcal K(\widehat g)=\sup_{\tau,V}\ \sup_{g\in\Theta(\tau,V)}
+ \frac{\max_{1\leq j\leq m}\E_g\norm{\widehat g_j-g_j}^2}{\Phi},
+ \qquad \mathcal K_*=\inf_{\widehat g}\mathcal K(\widehat g).
+\]
+The infimum includes all jointly measurable procedures using any or all of the observations and independent randomization, but not the unknown heterogeneity parameters. The lower bound even permits known \(\mu\).
+
+\begin{theorem}
+For universal constants \(c,C>0\), every \(m,n\geq1\), and every non-atomic \(\mu\),
+\[
+ c\bigl[1+\min\{n,\log_+(m^2/n)\}\bigr]\leq\mathcal K_*
+ \leq C\bigl[1+\min\{n,\log_+(m^2/n)\}\bigr],
+\]
+where \(\log_+u=\max\{0,\log u\}\). The upper bound is attained in order by a single procedure not using \(\mu,\tau,V\).
+\end{theorem}
+In particular a uniform constant competitive ratio is impossible: for \(m=n\to\infty\), the optimal ratio grows as \(\log n\). The theorem is about the maximum of expected risks, not the expected maximum or a uniform tail probability. The loss is excess Brier risk, not calibration error alone.
+
+\section{Lower bound with unrestricted data access}
+The constrained-risk argument of Brown and Low \cite{bl} was already used in \cite[Prop.\ 3.6]{ly} to lower-bound the average risk of per-question-only procedures on a shift submodel. Our change is to use a single exceptional question, so the lower bound applies to any joint-data estimator.
+
+Put \(L=\log_+(m^2/n)\), \(D=\min(n,L)\). Consider an arbitrary estimator with finite ratio \(K=\mathcal K(\widehat g)\). When \(D>0\), under the null take all maps equal to \(1/2\). Define \(T=\int(\widehat g_1-1/2)\,d\mu\); Jensen's inequality gives
+\[
+ \E_0T^2\leq K a .
+\]
+Under the alternative, change only the first map to \(1/2+\delta\), where \(\delta^2=D/(48n)\); this tuple is in \(\Theta(\delta,0)\) with witness \(g_0=1/2\). Since \(\delta<1/4\), the alternative is valid. All features and all observations from the other questions retain exactly their null distributions. The full-data likelihood ratio \(\Lambda\) thus uses just the \(n\) labels of question 1, with factor \(1+2\delta\) for a success and \(1-2\delta\) for a failure. The same statement holds if independent estimator randomization is appended. Hence
+\[
+ \E_0\Lambda^2=(1+4\delta^2)^n\leq\exp(D/12),\qquad
+ |\E_\delta T|^2\leq K a\exp(D/12).
+\]
+For \(L>0\), \(a=e^{-L/3}/n\). Suppose \(K<D/384\). Then
+\[
+ K a e^{D/12}\leq\frac{D}{384n}e^{-L/3+D/12}
+ \leq\frac{\delta^2}{8}<\frac{\delta^2}{4}.
+\]
+Another application of Jensen gives
+\[
+ \E_\delta\norm{\widehat g_1-g_1}^2
+ \geq(\E_\delta T-\delta)^2\geq\delta^2/4.
+\]
+Since \(\Phi(m,n,\delta,0)\leq a+1/n\leq2/n\), the ratio is at least \(n\delta^2/8=D/384\), contradicting the supposition. The non-atomic average-risk lower bound of \cite[Thm.\ 3.2]{ly}, at \(\tau=V=0\), also gives a universal positive lower bound on \(K\) because the worst risk dominates the average. Combining the two yields the asserted lower bound, including \(D=0\).
+
+\section{An adaptive upper bound}
+\subsection{Candidates}
+Throughout the proof, unspecified numerical constants are universal. If \(m=1\), ordinary isotonic regression has risk \(O(n^{-2/3})\) by the single-task case of \cite[Appendix B.3]{ly}. If \(n=1\), the pooled isotonic estimator has per-question risk \(O(a+\tau^2)=O(\Phi)\). In fact, for any \(m,n\), the pooled fit to all pairs estimates the mean map \(\bar g=m^{-1}\sum_jg_j\) at rate \(O(a)\), by the independent common-design pooled bound of \cite[Appendix B.3]{ly}; also \(|\bar g-g_j|\leq2\tau\). Its per-question risk is therefore \(O(a+\tau^2)\). When \(L\geq n\), use this pooled estimator, since \(a+\tau^2\leq n\Phi\).
+
+Otherwise \(m,n\geq2\) and \(L<n\). Split each question into \(\ell=\lfloor n/2\rfloor\) training pairs and \(k=n-\ell\) validation pairs. All candidates for target \(j\) are computed from the training halves of all questions only. Denote the pooled isotonic fit by \(f_0\), so
+\begin{equation}\label{pool}
+ \E\norm{f_0-g_j}^2\leq C(a+\tau^2).
+\end{equation}
+Let \(S=\lceil\log_2(2\sqrt n)\rceil\) and \(V_s=\min\{2,2^s/\sqrt n\}\) for \(s=0,\ldots,S\). For \(f_{s+1}\), use the oracle-tuned two-stage estimator of \cite[Prop.\ B.7]{ly} on the training halves with radii \((1,V_s)\), clipping its final predictions to \([0,1]\). The cited proposition states an average bound, but its proof fixes an arbitrary target \(j\) in steps 1--5 and establishes the corresponding bound for that target before averaging. Thus, when \(V_s\geq V\),
+\begin{equation}\label{local}
+ \E\norm{f_{s+1}-g_j}^2\leq C(a+1/n+q(V_s)).
+\end{equation}
+Here \(\Theta(\tau,V)\subseteq\Theta(1,V_s)\), and \(\ell\geq n/3\) absorbs the training split into universal constants. These candidates are jointly measurable and distribution-free as in the cited construction. The original estimator class allows real-valued output functions; the clipped candidates need not themselves be monotone.
+
+\subsection{Progressive mixture with an asymmetric prior}
+Use the classical exponentially weighted average and online-to-batch conversion \cite{cl,ccg}, but allocate almost all prior weight to the pooled candidate when its target rate is small. Set
+\[
+ \alpha=\min\{1/2,ka\},\quad
+ Z=\sum_{s=0}^{S}2^{-(s+1)},\quad
+ w_0=1-\alpha,\quad w_{s+1}=\alpha 2^{-(s+1)}/Z .
+\]
+Conditionally on the training data, process the target question's \(k\) independent validation pairs \((X_t,Y_t)\) in their original order, defining
+\[
+ w_{i,t}=
+ \frac{w_i\exp[-\tfrac12\sum_{u<t}(f_i(X_u)-Y_u)^2]}
+ {\sum_b w_b\exp[-\tfrac12\sum_{u<t}(f_b(X_u)-Y_u)^2]},
+ \qquad h_t(p)=\sum_i w_{i,t}f_i(p).
+\]
+Output \(\widehat g_j(p)=k^{-1}\sum_{t=1}^k h_t(p)\). This formula requires no unknown parameters.
+
+For \(y\in\{0,1\}\), \(z\mapsto\exp[-(z-y)^2/2]\) is concave on \([0,1]\): its second derivative is the exponential factor times \((z-y)^2-1\). Jensen and the telescoping weight normalizers give, on every validation sequence,
+\[
+ \sum_{t=1}^k(h_t(X_t)-Y_t)^2
+ \leq \sum_{t=1}^k(f_i(X_t)-Y_t)^2+2\log(1/w_i)
+ \qquad\text{for every }i.
+\]
+Each \(h_t\) depends only on training and earlier validation pairs, so its expected excess loss on pair \(t\) is its expected squared \(L^2(\mu)\) error. The same holds for each fixed training candidate. Taking expectations, subtracting the identical Bayes loss, and applying Jensen to the final average proves
+\begin{equation}\label{aggregate}
+ \E\norm{\widehat g_j-g_j}^2
+ \leq \E\norm{f_i-g_j}^2+\frac{2}{k}\log(1/w_i)
+ \quad\text{for every }i .
+\end{equation}
+
+\subsection{Bounding the adaptation cost}
+For the pooled candidate, \(-\log(1-\alpha)\leq2\alpha\) and \(\alpha\leq ka\), so its penalty in \eqref{aggregate} is at most \(4a\). For the other candidates,
+\[
+ \log(1/w_{s+1})\leq\log(1/\alpha)+(s+1)\log2,
+ \quad \log(1/\alpha)\leq\log2+L/3.
+\]
+The latter inequality follows from \(k\geq n/2\) and \(a\geq e^{-L/3}/n\).
+Choose the smallest index \(s\) with \(V_s\geq V\), taking \(s=0\) for \(V\leq n^{-1/2}\). If \(V\leq n^{-1/2}\), \(q(V_s)=1/n\). Otherwise \(V_s\leq2V\), \(q(V)=(V/n)^{2/3}\), and
+\[
+ q(V_s)\leq2(q(V)+1/n),\qquad
+ (s+1)\log2\leq C(1+nq(V)).
+\]
+The second inequality uses \(s\leq1+\log_2(V\sqrt n)\) when \(V\sqrt n>1\), and \(\log u\leq C u^{2/3}\) for \(u\geq1\). Thus there is no additional factor \(\log\log n\) for selecting the variation radius.
+
+Using \eqref{pool} and \eqref{local} separately in \eqref{aggregate} and taking the smaller bound gives, for every target \(j\),
+\[
+ \E\norm{\widehat g_j-g_j}^2
+ \leq C\left[a+\min\{\tau^2,(1+L)/n+q(V)\}\right].
+\]
+For nonnegative \(t,b,c\), \(\min(t,b+c)\leq\min(t,b)+\min(t,c)\). Also \(\min(t,(1+L)/n)\leq(1+L)\min(t,1/n)\). The last display is consequently at most \(C(1+L)\Phi\). In the previously treated regime \(L\geq n\), it is enough to use the pooled bound \(Cn\Phi\). The cases \(m=1\) and \(n=1\) complete the proof.
+
+\section{Scope, corroboration and attribution}
+The lower bound is not restricted to procedures that estimate each question from its own data. The matching upper bound uses the source's risk bounds for the pooled and oracle-tuned fits, and a known aggregation technique; the contribution is the unrestricted worst-question competitive ratio and the allocation of validation weights that achieves it. The result answers the order question, not the sharp leading constant. It does not settle the separate average-risk adaptation question around a pooled shape (problem 7), the discrete-design extension, calibration error alone, or simultaneous confidence bounds.
+
+The accompanying standard-library Python script checks 40 likelihood-ratio identities by exact rational enumeration, 1,838 validation paths and 60 fully summed expected-risk comparisons in finite constant-expert models, and 10,000 parameter inequalities for the weight allocation, variation grid and lower-bound constants. These are finite corroborations, not the proof. No real climate-data evaluation, certification of global priority or external peer review is claimed. ChatGPT assisted with proof development, verification and writing; AI systems are not scholarly authors.
+
+\begin{thebibliography}{9}
+\bibitem{ly} X. Li and C. Yang.
+Recalibrating Many Questions with Few Labels: Minimax Rates and Identification Limits.
+arXiv:2610.18488, 2026. Section 6.2, problem 8; Definition 2.2; Theorem 3.2; Proposition 3.6; Appendix B.3 and Proposition B.7.
+\url{https://arxiv.org/abs/2610.18488}.
+\bibitem{bl} L. D. Brown and M. G. Low.
+A constrained risk inequality with applications to nonparametric functional estimation.
+\emph{Annals of Statistics}, 24(6):2524--2535, 1996.
+\url{https://doi.org/10.1214/aos/1032181166}.
+\bibitem{cl} N. Cesa-Bianchi and G. Lugosi.
+\emph{Prediction, Learning, and Games}.
+Cambridge University Press, 2006, Section 3.3.
+\bibitem{ccg} N. Cesa-Bianchi, A. Conconi and C. Gentile.
+On the generalization ability of on-line learning algorithms.
+\emph{IEEE Transactions on Information Theory}, 50(9):2050--2057, 2004.
+\end{thebibliography}
+\end{document}
