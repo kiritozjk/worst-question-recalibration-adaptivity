@@ -1,0 +1,23 @@
+{
+  "title": "The sharp price of worst-question adaptivity in monotone probability recalibration",
+  "creators": [
+    {
+      "name": "Zhang, Jingkun",
+      "orcid": "0009-0002-5055-2527",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "description": "<p>We resolve the order question of Li and Yang (2026), Section 6.2 problem 8, in their original fixed-effects monotone recalibration model with independent observations and a common non-atomic design law. The optimal worst-question adaptive competitive ratio is of order 1+min(n,log_+(m^2/n)). A single exceptional question proves the lower bound for unrestricted joint-data procedures, and an asymmetric-prior progressive mixture of pooled and oracle-tuned estimators achieves the matching order. No exact leading constant, simultaneous confidence bound, empirical climate-data validation or certified global priority is claimed.</p><p>ChatGPT assisted with the proof, checks and manuscript; AI collaborators are not scholarly authors. Original scholarly text CC BY 4.0, original code MIT, to the extent of rights held.</p>",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "version": "0.1",
+  "language": "eng",
+  "keywords": [
+    "probability recalibration",
+    "multi-task learning",
+    "adaptivity",
+    "minimax risk",
+    "worst-question risk"
+  ]
+}
